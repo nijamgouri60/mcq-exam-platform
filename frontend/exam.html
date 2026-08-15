@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Exam In Progress - MCQ Exam Platform</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="exam-shell">
+  <div class="exam-header">
+    <div>
+      <strong id="examTitle">Loading exam...</strong>
+    </div>
+    <div class="timer" id="timerDisplay">--:--</div>
+    <button class="btn danger" id="submitExamBtn">Submit Exam</button>
+  </div>
+
+  <div class="question-panel">
+    <div class="question-meta">
+      <span id="questionIndexLabel">Question 1 of 1</span>
+      <span id="questionMarksLabel">1 mark</span>
+    </div>
+    <div class="question-text" id="questionText">Loading question...</div>
+    <div id="optionsContainer"></div>
+
+    <div class="question-actions">
+      <div class="question-actions-left">
+        <button class="btn secondary" id="prevBtn">Previous</button>
+        <button class="btn secondary" id="clearBtn">Clear Response</button>
+      </div>
+      <div class="question-actions-right">
+        <button class="btn secondary" id="markReviewBtn">Mark for Review &amp; Next</button>
+        <button class="btn" id="saveNextBtn">Save &amp; Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="palette-panel">
+    <h3 style="margin-top:0;">Question Palette</h3>
+    <div class="palette-legend">
+      <div class="legend-item"><span class="legend-dot" style="background:var(--not-visited)"></span>Not Visited</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--not-answered)"></span>Not Answered</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--answered)"></span>Answered</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--marked)"></span>Marked</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--answered-marked)"></span>Answered &amp; Marked</div>
+    </div>
+    <div class="palette-grid" id="paletteGrid"></div>
+    <div style="font-size:0.8rem; color:#667085;">Click any number to jump to that question. Your answers auto-save as you navigate.</div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/exam.js?v=3"></script>
+</body>
+</html>

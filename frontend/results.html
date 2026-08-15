@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>
+    Result - MCQ Exam Platform
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="css/style.css"
+  />
+
+</head>
+
+
+<body>
+
+
+  <!-- =========================================
+       TOP BAR
+  ========================================== -->
+
+  <div class="topbar">
+
+    <div class="brand">
+      MCQ Exam Platform
+    </div>
+
+    <a
+      href="dashboard.html"
+      class="btn secondary"
+      style="display:inline-block;"
+    >
+      Back to Dashboard
+    </a>
+
+  </div>
+
+
+  <!-- =========================================
+       MAIN CONTAINER
+  ========================================== -->
+
+  <div class="container">
+
+
+    <!-- =======================================
+         RESULT CARD
+    ======================================== -->
+
+    <div class="card">
+
+      <h2 id="resultHeading">
+        Processing your result...
+      </h2>
+
+
+      <div id="resultBody">
+
+        <p class="hint-text">
+          Your exam is being scored by the
+          background performance-analysis service.
+          This page will update automatically.
+        </p>
+
+      </div>
+
+
+      <!-- =====================================
+           REVIEW BUTTON
+      ====================================== -->
+
+      <div
+        id="reviewControls"
+        style="
+          display:none;
+          margin-top:25px;
+          padding-top:20px;
+          border-top:1px solid var(--border);
+        "
+      >
+
+        <button
+          type="button"
+          class="btn"
+          id="reviewAnswersBtn"
+        >
+          Review My Answers
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- =======================================
+         ANSWER ANALYSIS
+    ======================================== -->
+
+    <div
+      class="card"
+      id="answerAnalysisCard"
+      style="display:none;"
+    >
+
+      <div
+        class="answer-analysis-header"
+      >
+
+        <div>
+
+          <h2>
+            Answer Analysis
+          </h2>
+
+          <p
+            class="hint-text"
+            style="
+              text-align:left;
+              margin-top:0;
+            "
+          >
+            Review every question, your selected
+            answer, and the correct answer.
+          </p>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="btn secondary"
+          id="hideAnalysisBtn"
+        >
+          Hide Analysis
+        </button>
+
+      </div>
+
+
+      <!-- LEGEND -->
+
+      <div
+        class="answer-analysis-legend"
+      >
+
+        <span class="analysis-legend-item correct">
+          <span class="analysis-legend-dot"></span>
+          Correct Answer
+        </span>
+
+        <span class="analysis-legend-item wrong">
+          <span class="analysis-legend-dot"></span>
+          Your Wrong Answer
+        </span>
+
+        <span class="analysis-legend-item neutral">
+          <span class="analysis-legend-dot"></span>
+          Other Option
+        </span>
+
+      </div>
+
+
+      <!-- QUESTIONS -->
+
+      <div
+        id="answerAnalysis"
+        class="answer-analysis-list"
+      >
+
+        <p class="hint-text">
+          Loading answer analysis...
+        </p>
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+  <!-- =========================================
+       JAVASCRIPT
+  ========================================== -->
+
+  <script src="js/api.js"></script>
+
+  <script src="js/results.js"></script>
+
+
+</body>
+
+</html>

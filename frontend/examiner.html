@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Examiner Panel - MCQ Exam Platform</title>
+
+  <link
+    rel="stylesheet"
+    href="css/style.css"
+  />
+</head>
+
+<body>
+
+  <!-- =========================================
+       TOP BAR
+  ========================================== -->
+
+  <div class="topbar">
+
+    <div class="brand">
+      MCQ Exam Platform - Examiner Panel
+    </div>
+
+    <div>
+
+      <span
+        id="userLabel"
+        style="
+          margin-right:16px;
+          color:#cbd5e1;
+          font-size:0.9rem;
+        "
+      ></span>
+
+      <button
+        class="btn secondary"
+        id="logoutBtn"
+      >
+        Log Out
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================
+       MAIN CONTAINER
+  ========================================== -->
+
+  <div class="container">
+
+
+    <!-- =======================================
+         PAGE TITLE
+    ======================================== -->
+
+    <div class="card">
+
+      <h2 id="pageTitle">
+        Create New Exam
+      </h2>
+
+      <p
+        id="pageDescription"
+        style="
+          color:var(--muted);
+          margin-top:-10px;
+          margin-bottom:20px;
+        "
+      >
+        Create a new examination.
+      </p>
+
+
+      <!-- =====================================
+           EXAM FORM
+      ====================================== -->
+
+      <form id="examForm">
+
+        <div class="form-group">
+
+          <label for="examTitle">
+            Exam Title
+          </label>
+
+          <input
+            type="text"
+            id="examTitle"
+            placeholder="Enter exam title"
+            required
+          />
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="examDescription">
+            Description
+          </label>
+
+          <textarea
+            id="examDescription"
+            rows="3"
+            placeholder="Enter exam description"
+          ></textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="examDuration">
+            Duration (minutes)
+          </label>
+
+          <input
+            type="number"
+            id="examDuration"
+            min="1"
+            value="10"
+            required
+          />
+
+        </div>
+
+
+        <!--
+          Marking system is fixed:
+          Correct = +4
+          Wrong = -1
+          Unanswered = 0
+        -->
+
+        <div
+          class="card"
+          style="
+            margin-top:15px;
+            margin-bottom:20px;
+            padding:16px;
+            background:rgba(139,92,246,0.05);
+          "
+        >
+
+          <strong>
+            Marking Scheme
+          </strong>
+
+          <div
+            style="
+              margin-top:8px;
+              display:flex;
+              gap:10px;
+              flex-wrap:wrap;
+            "
+          >
+
+            <span class="badge marks">
+              Correct: +4
+            </span>
+
+            <span
+              class="badge"
+              style="
+                color:#fecdd3;
+                background:rgba(244,63,94,0.10);
+                border-color:rgba(244,63,94,0.20);
+              "
+            >
+              Wrong: -1
+            </span>
+
+            <span class="badge duration">
+              Unanswered: 0
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div
+          style="
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+          "
+        >
+
+          <button
+            type="submit"
+            class="btn"
+            id="examSubmitBtn"
+          >
+            Create Exam
+          </button>
+
+          <button
+            type="button"
+            class="btn secondary"
+            id="backToExamsBtn"
+            style="display:none;"
+          >
+            Back to Exams
+          </button>
+
+        </div>
+
+
+        <div
+          class="error-text"
+          id="examFormError"
+        ></div>
+
+      </form>
+
+    </div>
+
+
+    <!-- =======================================
+         EXISTING EXAMS
+    ======================================== -->
+
+    <div
+      class="card"
+      id="examListCard"
+    >
+
+      <h2>
+        My Exams
+      </h2>
+
+      <div id="myExamsList">
+        Loading...
+      </div>
+
+    </div>
+
+
+    <!-- =======================================
+         QUESTIONS SECTION
+         Only shown when editing an existing exam
+    ======================================== -->
+
+    <div
+      class="card"
+      id="questionsCard"
+      style="display:none;"
+    >
+
+      <div
+        style="
+          display:flex;
+          align-items:center;
+          justify-content:space-between;
+          gap:15px;
+          flex-wrap:wrap;
+        "
+      >
+
+        <div>
+
+          <h2 style="margin-bottom:5px;">
+            Exam Questions
+          </h2>
+
+          <div
+            id="questionCount"
+            style="
+              color:var(--muted);
+              font-size:0.85rem;
+            "
+          >
+            0 questions
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =====================================
+           ADD QUESTION FORM
+      ====================================== -->
+
+      <div
+        class="card"
+        style="
+          margin-top:20px;
+          background:rgba(6,182,212,0.035);
+        "
+      >
+
+        <h3>
+          Add New Question
+        </h3>
+
+        <form id="questionForm">
+
+          <div class="form-group">
+
+            <label for="qText">
+              Question
+            </label>
+
+            <textarea
+              id="qText"
+              rows="3"
+              placeholder="Enter question"
+              required
+            ></textarea>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="qA">
+              Option A
+            </label>
+
+            <input
+              type="text"
+              id="qA"
+              required
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="qB">
+              Option B
+            </label>
+
+            <input
+              type="text"
+              id="qB"
+              required
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="qC">
+              Option C
+            </label>
+
+            <input
+              type="text"
+              id="qC"
+              required
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="qD">
+              Option D
+            </label>
+
+            <input
+              type="text"
+              id="qD"
+              required
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="qCorrect">
+              Correct Option
+            </label>
+
+            <select id="qCorrect">
+
+              <option value="A">
+                A
+              </option>
+
+              <option value="B">
+                B
+              </option>
+
+              <option value="C">
+                C
+              </option>
+
+              <option value="D">
+                D
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <button
+            type="submit"
+            class="btn"
+          >
+            Add Question
+          </button>
+
+          <div
+            class="error-text"
+            id="questionFormError"
+          ></div>
+
+        </form>
+
+      </div>
+
+
+      <!-- =====================================
+           EXISTING QUESTIONS
+      ====================================== -->
+
+      <div
+        id="questionsList"
+        style="margin-top:25px;"
+      >
+        Loading questions...
+      </div>
+
+    </div>
+
+
+    <!-- =======================================
+         ANALYTICS
+    ======================================== -->
+
+    <div
+      class="card"
+      id="analyticsCard"
+    >
+
+      <h2>
+        Exam Analytics
+      </h2>
+
+      <div class="form-group">
+
+        <label for="analyticsExamSelect">
+          Exam
+        </label>
+
+        <select
+          id="analyticsExamSelect"
+        ></select>
+
+      </div>
+
+      <button
+        class="btn secondary"
+        id="loadAnalyticsBtn"
+      >
+        Load Analytics
+      </button>
+
+      <div
+        id="analyticsResult"
+        style="margin-top:16px;"
+      ></div>
+
+    </div>
+
+  </div>
+
+
+  <script src="js/api.js"></script>
+  <script src="js/examiner.js"></script>
+
+</body>
+
+</html>
